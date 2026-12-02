@@ -1,0 +1,216 @@
+--!strict
+-- Script 100% Visual (Sin funciones reales, solo adorno)
+repeat task.wait() until game:IsLoaded()
+
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local lp = Players.LocalPlayer
+local pg = lp:WaitForChild("PlayerGui")
+
+-- Interfaz Gráfica
+local gui = Instance.new("ScreenGui")
+gui.Name = "SVSMenuHub"
+gui.ResetOnSpawn = false
+gui.Parent = pg
+
+-- Ventana Principal
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 320, 0, 420)
+main.Position = UDim2.new(0, 30, 0, 30)
+main.BackgroundColor3 = Color3.fromRGB(22, 22, 28)
+main.BorderSizePixel = 0
+main.Active = true
+main.Parent = gui
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 8)
+
+-- Barra de título
+local titleBar = Instance.new("Frame")
+titleBar.Size = UDim2.new(1, 0, 0, 30)
+titleBar.BackgroundColor3 = Color3.fromRGB(38, 38, 48)
+titleBar.Parent = main
+Instance.new("UICorner", titleBar).CornerRadius = UDim.new(0, 8)
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -70, 1, 0)
+title.Position = UDim2.new(0, 10, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "MVSD Hub | S vs M"
+title.TextColor3 = Color3.fromRGB(230, 230, 230)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 13
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = titleBar
+
+-- Botón Minimizar (—)
+local minBtn = Instance.new("TextButton")
+minBtn.Size = UDim2.new(0, 30, 0, 30)
+minBtn.Position = UDim2.new(1, -60, 0, 0)
+minBtn.BackgroundTransparency = 1
+minBtn.Text = "—"
+minBtn.TextColor3 = Color3.fromRGB(230, 230, 230)
+minBtn.Font = Enum.Font.GothamBold
+minBtn.TextSize = 18
+minBtn.Parent = titleBar
+
+-- Botón Cerrar (X)
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 30, 0, 30)
+closeBtn.Position = UDim2.new(1, -30, 0, 0)
+closeBtn.BackgroundTransparency = 1
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.fromRGB(230, 230, 230)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 16
+closeBtn.Parent = titleBar
+
+-- Contenedor Scroll
+local scroll = Instance.new("ScrollingFrame")
+scroll.Size = UDim2.new(1, 0, 1, -30)
+scroll.Position = UDim2.new(0, 0, 0, 30)
+scroll.BackgroundTransparency = 1
+scroll.ScrollBarThickness = 4
+scroll.ScrollBarImageColor3 = Color3.fromRGB(0, 160, 90)
+scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+scroll.Parent = main
+
+local bodyLayout = Instance.new("UIListLayout")
+bodyLayout.Padding = UDim.new(0, 6)
+bodyLayout.SortOrder = Enum.SortOrder.LayoutOrder
+bodyLayout.Parent = scroll
+
+local bodyPadding = Instance.new("UIPadding")
+bodyPadding.PaddingLeft = UDim.new(0, 10)
+bodyPadding.PaddingRight = UDim.new(0, 10)
+bodyPadding.PaddingTop = UDim.new(0, 10)
+bodyPadding.PaddingBottom = UDim.new(0, 10)
+bodyPadding.Parent = scroll
+
+-- Funciones de botones
+local function createButton(text, color)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, 0, 0, 36)
+    btn.BackgroundColor3 = color or Color3.fromRGB(60, 60, 75)
+    btn.BorderSizePixel = 0
+    btn.Text = text
+    btn.TextColor3 = Color3.fromRGB(220, 220, 220)
+    btn.Font = Enum.Font.Gotham
+    btn.TextSize = 13
+    btn.Parent = scroll
+    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 6)
+    return btn
+end
+
+local function makeDummyToggle(btn, textOn, textOff)
+    btn.MouseButton1Click:Connect(function()
+        local isGreen = (btn.BackgroundColor3 == Color3.fromRGB(60, 60, 75))
+        btn.BackgroundColor3 = isGreen and Color3.fromRGB(0, 160, 90) or Color3.fromRGB(60, 60, 75)
+        btn.Text = isGreen and textOn or textOff
+    end)
+end
+
+-- 1. Ver a Través de Paredes (AHORA ES DE ADORNO)
+local espBtn = createButton("Ver a Través de Paredes: OFF", Color3.fromRGB(60, 60, 75))
+espBtn.Font = Enum.Font.GothamBold
+makeDummyToggle(espBtn, "Ver a Través de Paredes: ON", "Ver a Través de Paredes: OFF")
+
+-- Botones de adorno
+local btn2 = createButton("Ampliación de Zona: OFF")
+makeDummyToggle(btn2, "Ampliación de Zona: ON", "Ampliación de Zona: OFF")
+local btn3 = createButton("Salto Rápido")
+makeDummyToggle(btn3, "Salto Rápido: ON", "Salto Rápido")
+local btn4 = createButton("Marcador de Puntos")
+makeDummyToggle(btn4, "Marcador de Puntos: ON", "Marcador de Puntos")
+local btn5 = createButton("Protección de Red")
+makeDummyToggle(btn5, "Protección de Red: ON", "Protección de Red")
+local btn6 = createButton("Movimiento Fluido: OFF")
+makeDummyToggle(btn6, "Movimiento Fluido: ON", "Movimiento Fluido: OFF")
+local btn7 = createButton("Precisión de Cámara")
+makeDummyToggle(btn7, "Precisión de Cámara: ON", "Precisión de Cámara")
+local btn8 = createButton("Asistencia Visual")
+makeDummyToggle(btn8, "Asistencia Visual: ON", "Asistencia Visual")
+local btn9 = createButton("Ajuste de Velocidad")
+makeDummyToggle(btn9, "Ajuste de Velocidad: ON", "Ajuste de Velocidad")
+local btn10 = createButton("Iluminación Global")
+makeDummyToggle(btn10, "Iluminación Global: ON", "Iluminación Global")
+
+-------------------------------------------------------------------------
+-- BOTÓN FLOTANTE
+-------------------------------------------------------------------------
+local floatBtn = Instance.new("TextButton")
+floatBtn.Name = "FloatButton"
+floatBtn.Size = UDim2.new(0, 50, 0, 50)
+floatBtn.Position = UDim2.new(0.5, -25, 0.5, -25)
+floatBtn.BackgroundColor3 = Color3.fromRGB(38, 38, 48)
+floatBtn.BorderSizePixel = 0
+floatBtn.Text = "M"
+floatBtn.TextColor3 = Color3.fromRGB(0, 160, 90)
+floatBtn.Font = Enum.Font.GothamBold
+floatBtn.TextSize = 24
+floatBtn.Visible = false
+floatBtn.Parent = gui
+Instance.new("UICorner", floatBtn).CornerRadius = UDim.new(1, 0)
+
+-- Lógica para minimizar
+minBtn.MouseButton1Click:Connect(function()
+    main.Visible = false
+    floatBtn.Visible = true
+end)
+
+-- Lógica para abrir desde el botón flotante
+floatBtn.MouseButton1Click:Connect(function()
+    main.Visible = true
+    floatBtn.Visible = false
+end)
+
+-- Lógica para arrastrar el botón flotante
+local draggingFloat = false
+local floatDragStart, floatStartPos
+floatBtn.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        draggingFloat = true
+        floatDragStart = input.Position
+        floatStartPos = floatBtn.Position
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                draggingFloat = false
+            end
+        end)
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if draggingFloat and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        local delta = input.Position - floatDragStart
+        floatBtn.Position = UDim2.new(
+            floatStartPos.X.Scale, floatStartPos.X.Offset + delta.X,
+            floatStartPos.Y.Scale, floatStartPos.Y.Offset + delta.Y
+        )
+    end
+end)
+
+-- Lógica del botón Cerrar (X)
+closeBtn.MouseButton1Click:Connect(function()
+    gui:Destroy()
+end)
+
+-- Lógica de arrastre de la ventana principal
+local dragging = false
+local dragStart, startPos
+titleBar.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = main.Position
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then dragging = false end
+        end)
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+        local delta = input.Position - dragStart
+        main.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
